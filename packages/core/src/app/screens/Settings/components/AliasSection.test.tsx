@@ -178,6 +178,31 @@ describe("AliasSection persistence", () => {
 		vi.unstubAllGlobals();
 	});
 
+	it("checks a Mailphantom API key and saves the chosen domain", async () => {
+		const account = new Response(JSON.stringify({ data: { email: "ada@example.com" } }));
+		const domains = new Response(JSON.stringify({ data: [{ id: 1, name: "example.net" }] }));
+		const fetchSpy = vi
+			.spyOn(globalThis, "fetch")
+			.mockResolvedValueOnce(account)
+			.mockResolvedValueOnce(domains);
+		try {
+			const h = mount();
+			fireEvent.change(providerSelect(), { target: { value: "mailphantom" } });
+			const setupLink = screen.getByRole("link", { name: "Create an API key at Mailphantom" });
+			expect(setupLink.getAttribute("href")).toBe("https://mailphantom.io/settings/security");
+			fireEvent.change(screen.getByLabelText("API key"), { target: { value: "mp-key" } });
+			fireEvent.click(screen.getByRole("button", { name: /check key/i }));
+
+			expect(await screen.findByText("Connected.")).toBeTruthy();
+			const picker = screen.getByLabelText("Alias domain");
+			expect(screen.getByRole("option", { name: "example.net" })).toBeTruthy();
+			fireEvent.change(picker, { target: { value: "example.net" } });
+			await waitFor(() => expect(written(h.set)?.options).toEqual({ domain: "example.net" }));
+		} finally {
+			fetchSpy.mockRestore();
+		}
+	});
+
 	// A key belongs to the provider it was typed for. Carrying it across a switch meant the next
 	// "Check key" sent one provider's secret in an Authorization header to another provider's
 	// server, and the next blur saved it as that provider's key. Found testing DuckDuckGo: a

@@ -2,6 +2,7 @@ import { ADDY_DEFAULT_BASE_URL, ADDY_FORMATS } from "./addy";
 import { CATCHALL_STYLES } from "./catchall";
 import { DUCKDUCKGO_DEFAULT_BASE_URL } from "./duckduckgo";
 import { FASTMAIL_DEFAULT_BASE_URL } from "./fastmail";
+import { MAILPHANTOM_DEFAULT_BASE_URL } from "./mailphantom";
 import { RELAY_DEFAULT_BASE_URL } from "./relay";
 import { SIMPLELOGIN_DEFAULT_BASE_URL, SIMPLELOGIN_MODES } from "./simplelogin";
 import type { AliasProviderId } from "./types";
@@ -81,6 +82,15 @@ export const ALIAS_PROVIDERS: readonly AliasProviderDescriptor[] = [
 		keyUrl: "https://app.fastmail.com/settings/security",
 		// Nothing to configure: the address domain is the account's own Masked Email setting.
 		fields: [],
+	},
+	{
+		id: "mailphantom",
+		label: "Mailphantom",
+		defaultBaseUrl: MAILPHANTOM_DEFAULT_BASE_URL,
+		needsApiKey: true,
+		selfHostable: false,
+		keyUrl: `${MAILPHANTOM_DEFAULT_BASE_URL}/settings/security`,
+		fields: [{ key: "domain", options: "domains", required: true }],
 	},
 	{
 		id: "duckduckgo",

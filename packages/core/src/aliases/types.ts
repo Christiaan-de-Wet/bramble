@@ -5,6 +5,7 @@ export type AliasProviderId =
 	| "addy"
 	| "simplelogin"
 	| "fastmail"
+	| "mailphantom"
 	| "duckduckgo"
 	| "relay"
 	| "catchall";

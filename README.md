@@ -83,7 +83,7 @@ Bramble is on macOS, Linux and Windows, built with Tauri, again, leveraging the 
 - **Export to KeePass**. Save your vault as a standard `.kdbx` (KDBX4) with a password. No lock in.
 - **Scheduled cloud backups.** Backup files are encrypted .bramble files. You can choose how many to keep at a time.
 - **Password generator.** Strong passwords or passphrases, at a length of your choice.
-- **Email aliases.** Keep your real email hidden. Bramble integrates with alias services like [Addy.io](https://addy.io), [SimpleLogin](https://simplelogin.io) [Fastmail](https://www.fastmail.com), [Firefox Relay](https://relay.firefox.com/) and [DuckDuckGo](https://duckduckgo.com/duckduckgo-help-pages/email-protection/duck-addresses), or from a custom domain configured to catch-all.
+- **Email aliases.** Keep your real email hidden. Bramble integrates with alias services like [Addy.io](https://addy.io), [SimpleLogin](https://simplelogin.io), [Fastmail](https://www.fastmail.com), [Mailphantom](https://mailphantom.io), [Firefox Relay](https://relay.firefox.com/) and [DuckDuckGo](https://duckduckgo.com/duckduckgo-help-pages/email-protection/duck-addresses), or from a custom domain configured to catch-all.
 - **Many unlock options.** Master password, a hardware key (YubiKey, Touch ID, Windows Hello), biometrics on mobile, or an emergency code.
 - **Emergency codes.** Every vault gets an emergency code at setup.
 - **TOTP / 2FA codes.** Paste an `otpauth://` URI or bare secret and Bramble generates the six-digit codes.

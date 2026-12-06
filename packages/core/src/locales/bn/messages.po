@@ -3295,6 +3295,10 @@ msgstr "মেইলবক্সের সময় শেষ হয়েছে
 msgid "Mailbox time ends {date}"
 msgstr "মেইলবক্সের সময় শেষ হবে {date}"
 
+#: packages/core/src/app/screens/Settings/components/AliasSection.tsx
+msgid "Mailphantom needs a domain before it can create an alias."
+msgstr "বিকল্প নাম তৈরির আগে Mailphantom-এ একটি ডোমেইন লাগবে।"
+
 #: packages/core/src/app/components/DefaultManagerCard.tsx
 msgid "Make Bramble your default password manager?"
 msgstr "Bramble-কে আপনার ডিফল্ট পাসওয়ার্ড ম্যানেজার করতে চান?"

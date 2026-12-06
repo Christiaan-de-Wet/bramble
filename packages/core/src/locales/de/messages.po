@@ -3299,6 +3299,10 @@ msgstr "Postfach-Zeit endete am {date}"
 msgid "Mailbox time ends {date}"
 msgstr "Postfach-Zeit endet am {date}"
 
+#: packages/core/src/app/screens/Settings/components/AliasSection.tsx
+msgid "Mailphantom needs a domain before it can create an alias."
+msgstr "Mailphantom benötigt eine Domain, bevor ein Alias erstellt werden kann."
+
 #: packages/core/src/app/components/DefaultManagerCard.tsx
 msgid "Make Bramble your default password manager?"
 msgstr "Möchten Sie Bramble als Standard-Passwortmanager festlegen?"

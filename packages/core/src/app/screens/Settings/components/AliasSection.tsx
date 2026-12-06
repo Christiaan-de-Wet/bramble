@@ -79,6 +79,9 @@ export function AliasSection() {
 				// rather than pretends. See docs/email-aliases.md.
 				return t`Double-check this. Bramble cannot test it, and a wrong domain gives you addresses that quietly go nowhere.`;
 			}
+			if (provider === "mailphantom") {
+				return t`Mailphantom needs a domain before it can create an alias.`;
+			}
 			return provider === "addy"
 				? t`Addy needs a domain before it can create an alias.`
 				: t`Leave unset for your account's default domain, or pick one of your own.`;

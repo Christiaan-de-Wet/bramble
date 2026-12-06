@@ -4,6 +4,7 @@ import { type CatchAllStyle, createCatchAllClient } from "./catchall";
 import type { AliasConfig } from "./config";
 import { createDuckDuckGoClient } from "./duckduckgo";
 import { createFastmailClient } from "./fastmail";
+import { createMailphantomClient } from "./mailphantom";
 import { createRelayClient } from "./relay";
 import { createSimpleLoginClient, type SimpleLoginMode } from "./simplelogin";
 import type { AliasClient, AliasProviderId } from "./types";
@@ -103,6 +104,8 @@ export function createAliasClient(
 		case "fastmail":
 			// No options: Fastmail picks the address domain from the account's Masked Email setting.
 			return createFastmailClient({ baseUrl }, apiKey, transport);
+		case "mailphantom":
+			return createMailphantomClient({ domain: options.domain }, apiKey, transport);
 		case "relay":
 			return createRelayClient({ baseUrl }, apiKey, transport);
 		case "simplelogin":
